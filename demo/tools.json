@@ -1,0 +1,44 @@
+{
+  "tools": [
+    {
+      "name": "lookup_order",
+      "description": "Retrieve order summary by order ID.",
+      "parameters": {
+        "order_id": { "type": "string", "required": true, "grounded": true }
+      }
+    },
+    {
+      "name": "get_shipment_status",
+      "description": "Retrieve current shipment status and delivery date for an order.",
+      "parameters": {
+        "order_id": { "type": "string", "required": true, "grounded": true }
+      }
+    },
+    {
+      "name": "check_inventory",
+      "description": "Check available stock count for a SKU at a warehouse.",
+      "parameters": {
+        "sku": { "type": "string", "required": true, "grounded": true },
+        "warehouse": {
+          "type": "string",
+          "required": false,
+          "enum": ["seoul", "busan", "incheon"],
+          "grounded": false
+        }
+      }
+    },
+    {
+      "name": "create_return",
+      "description": "Register a return request for a delivered order.",
+      "parameters": {
+        "order_id": { "type": "string", "required": true, "grounded": true },
+        "reason": {
+          "type": "string",
+          "required": true,
+          "enum": ["damaged", "wrong_item", "change_of_mind"],
+          "grounded": false
+        }
+      }
+    }
+  ]
+}
