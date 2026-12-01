@@ -40,7 +40,7 @@ def test_index_serves_html(server_url: str):
         assert resp.status == 200
         html = resp.read().decode("utf-8")
         assert "agent-trace-audit" in html
-        assert "#f6f0e4" in html
+        assert "#ffffff" in html
 
 
 def test_get_traces_and_tools(server_url: str):
