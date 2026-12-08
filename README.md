@@ -4,7 +4,24 @@ Tool-calling AI Agent의 실행 궤적(trace)을 스키마·근거·누출 규�
 
 English: deterministic audit for tool-calling agent traces and judge verdicts — separates schema/grounding/leakage checks from LLM judge noise and flags evaluator defects such as citation-ID-only grading or dropped tool calls.
 
-![웹 화면: t04는 최종 답변이 정답 팩트와 모두 일치하지만 평가기가 인용 ID만 채점해 evaluator_error가 뜨고, 평가 대상을 final_answer로 바로잡으면 consistent_pass로 바뀌며, t09는 pass로 판정됐지만 tool_calls가 누락돼 missed_defect로 잡히는 모습](docs/demo.gif)
+```text
+$ python -m trace_audit --traces demo/traces.jsonl --tools demo/tools.json --test-prompts demo/test_prompts.jsonl
+Audited 12 traces
+
+  Judge fail audited      6/12
+  Confirmed real fail     3/6
+  Evaluator error (false) 3/6   (50.0%)
+  Missed defect (on pass) 3
+
+Verdicts
+  consistent_pass    3
+  confirmed_fail     3
+  evaluator_error    3
+  missed_defect      3
+...
+  t04   evaluator_error   citation_id_only
+  t09   missed_defect     dropped_tool_call, rule_defect_missed
+```
 
 ## 예: 답변은 맞는데 `fail`, 도구가 빠졌는데 `pass`
 
@@ -102,7 +119,7 @@ demo/
   test_prompts.jsonl  누출 검사용 held-out 질의 3건
   traces.jsonl        정상·평가기 오판·실제 실패·평가기 누락 12건
   sample_report.md    데모 전체 리포트 예시
-scripts/demo/         docs/demo.gif 녹화 (Playwright + Pillow)
+scripts/demo/         로컬 웹 화면 녹화 스크립트 (Playwright + Pillow)
 tests/                규칙 검사, 평가기 감사, 데모 E2E, 웹 API 테스트
 ```
 
